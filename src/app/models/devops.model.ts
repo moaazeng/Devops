@@ -274,3 +274,45 @@ export interface CheatsheetGroup {
     purpose: LocalizedText;
   }[];
 }
+
+export type InterviewDifficulty = 'junior' | 'mid' | 'senior';
+
+export type InterviewFocusTag =
+  | 'Architecture'
+  | 'Troubleshooting'
+  | 'Security & IAM'
+  | 'CI/CD'
+  | 'FinOps'
+  | 'Networking'
+  | 'Kubernetes'
+  | 'Cloud';
+
+export interface InterviewQuestionEntry {
+  id: string;
+  number: number;
+  domainId: string;
+  domainLabel: LocalizedText;
+  difficulty: InterviewDifficulty;
+  focusTag: InterviewFocusTag;
+  questionEn: string;
+  explanationAr: string;
+  seniorAnswerEn: string;
+  seniorAnswerAr: string;
+  redFlagAr: string;
+  commandProof?: string;
+  relatedLessonId: string;
+  targetTab: WorkbenchTab;
+}
+
+export interface MockInterviewResult {
+  id: string;
+  timestamp: string;
+  tier: InterviewDifficulty | 'mixed';
+  domainId: string;
+  totalQuestions: number;
+  nailedCount: number;
+  partialCount: number;
+  missedCount: number;
+  scorePct: number;
+}
+

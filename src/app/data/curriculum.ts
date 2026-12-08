@@ -13,6 +13,8 @@ import {
   MODULE_07_EXTRA,
 } from './curriculum-opt-part2';
 import {MODULE_08_EXTRA, MODULE_09_EXTRA} from './curriculum-opt-part3';
+import {MODULE_AWS_DEVOPS} from './curriculum-aws';
+import {MODULE_AZURE_DEVOPS} from './curriculum-azure';
 
 const EXTRA_BY_MODULE: Record<string, Lesson[]> = {
   'linux-networking': MODULE_01_EXTRA,
@@ -29,9 +31,12 @@ const EXTRA_BY_MODULE: Record<string, Lesson[]> = {
 export const DEVOPS_MODULES: DevOpsModule[] = [
   ...CURRICULUM_PART_1,
   ...CURRICULUM_PART_2,
+  MODULE_AWS_DEVOPS,
+  MODULE_AZURE_DEVOPS,
 ].map((mod) => ({
   ...mod,
   lessons: [...mod.lessons, ...(EXTRA_BY_MODULE[mod.id] ?? [])],
 }));
 
 export const ALL_LESSONS: Lesson[] = DEVOPS_MODULES.flatMap((m) => m.lessons);
+

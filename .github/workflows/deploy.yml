@@ -27,15 +27,22 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
       - name: Configure GitHub Pages
         id: pages
         uses: actions/configure-pages@v5
 
       - name: Install Dependencies
-        run: npm install --no-audit --no-fund
+        run: bun install --no-progress
 
       - name: Build Angular App for GitHub Pages
-        run: npx ng build --configuration=production --base-href="${{ steps.pages.outputs.base_path }}/"
+        env:
+          NG_CLI_ANALYTICS: 'false'
+        run: bunx ng build --configuration=production --base-href="${{ steps.pages.outputs.base_path }}/"
 
       - name: Prepare Static SPA Output (404 fallback & .nojekyll)
         run: |

@@ -76,7 +76,7 @@ import {ConceptColorTone, WorkbenchTab} from '../models/devops.model';
                 type="search"
                 [value]="store.searchQuery()"
                 (input)="onSearchInput($event)"
-                [placeholder]="store.language() === 'ar' ? 'ابحث في 45 درس DevOps...' : 'Search 45 DevOps lessons...'"
+                [placeholder]="store.language() === 'ar' ? 'ابحث في ' + store.allLessons.length + ' درس DevOps...' : 'Search ' + store.allLessons.length + ' DevOps lessons...'"
                 class="w-full ps-9 pe-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
               />
             </div>
@@ -92,7 +92,7 @@ import {ConceptColorTone, WorkbenchTab} from '../models/devops.model';
                 [class.shadow-xs]="!optFilterOnly()"
                 [class.text-slate-600]="optFilterOnly()"
               >
-                {{ store.language() === 'ar' ? 'كل الدروس (45)' : 'All Lessons (45)' }}
+                {{ store.language() === 'ar' ? 'كل الدروس (' + store.allLessons.length + ')' : 'All Lessons (' + store.allLessons.length + ')' }}
               </button>
               <button
                 type="button"

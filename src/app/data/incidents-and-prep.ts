@@ -667,4 +667,29 @@ export const CHEATSHEET_GROUPS: CheatsheetGroup[] = [
       {command: 'terraform force-unlock <LOCK_ID>', purpose: {ar: 'فك قفل عالق فقط بعد التأكد من عدم وجود apply حي', en: 'Release orphaned lock only after verifying no active run'}},
     ],
   },
+  {
+    id: 'cs-aws',
+    title: {ar: 'AWS for DevOps (IAM, EKS, VPC, CloudWatch)', en: 'AWS for DevOps Operations'},
+    tool: 'aws-cli',
+    items: [
+      {command: 'aws sts get-caller-identity', purpose: {ar: 'التحقق من الهوية المؤقتة النشطة والحساب', en: 'Verify active IAM role ARN and AWS account ID'}},
+      {command: 'aws eks update-kubeconfig --name <cluster>', purpose: {ar: 'ربط kubectl بعنقود EKS عبر IAM', en: 'Configure kubectl context for Amazon EKS'}},
+      {command: 'aws ec2 describe-vpc-endpoints', purpose: {ar: 'فحص PrivateLink و S3 Gateway Endpoints', en: 'Audit VPC Gateway and Interface PrivateLink endpoints'}},
+      {command: 'aws codepipeline get-pipeline-state --name <p>', purpose: {ar: 'متابعة حالة مراحل النشر في AWS', en: 'Inspect stage status in AWS CodePipeline'}},
+      {command: 'aws logs put-retention-policy --log-group-name <g> --retention-in-days 30', purpose: {ar: 'ضبط مدة حفظ السجلات لتوفير التكلفة', en: 'Enforce 30-day CloudWatch Logs retention policy'}},
+    ],
+  },
+  {
+    id: 'cs-azure',
+    title: {ar: 'Azure for DevOps (AKS, Bicep, Pipelines)', en: 'Azure for DevOps (AZ-400) Operations'},
+    tool: 'az-cli',
+    items: [
+      {command: 'az aks get-credentials -g <rg> -n <aks>', purpose: {ar: 'دمج صلاحيات AKS المرتبطة بـ Entra ID', en: 'Fetch Entra-integrated AKS kubeconfig'}},
+      {command: 'az deployment group what-if -g <rg> -f main.bicep', purpose: {ar: 'معاينة تغييرات Bicep قبل التطبيق الفعلي', en: 'Preview Bicep infrastructure diff safely before apply'}},
+      {command: 'az identity federated-credential list --identity-name <id> -g <rg>', purpose: {ar: 'تدقيق ربط Entra Workload Identity مع OIDC', en: 'Inspect Entra OIDC federated identity bindings'}},
+      {command: 'az network private-endpoint list -g <rg> -o table', purpose: {ar: 'فحص عناوين Private Endpoints الداخلية', en: 'List Private Endpoint NICs and target resources'}},
+      {command: 'az pipelines run --name <pipe> --branch main', purpose: {ar: 'إطلاق Azure YAML Pipeline من الطرفية', en: 'Trigger an Azure DevOps YAML pipeline run'}},
+    ],
+  },
 ];
+
