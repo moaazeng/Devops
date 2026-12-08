@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Cairo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-mono);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+.blueprint-grid {
+  background-color: #F8FAFC;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.05), transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.05), transparent 45%),
+    radial-gradient(#CBD5E1 1.1px, transparent 1.1px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes packet-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes soft-orbit-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.04);
+  }
+}
+
+.edge-flow-active {
+  stroke-dasharray: 7 7;
+  animation: packet-dash 0.65s linear infinite;
+}
+
+.node-active-glow {
+  animation: soft-orbit-glow 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-flow-active,
+  .node-active-glow {
+    animation: none;
+  }
+}

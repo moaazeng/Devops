@@ -1,0 +1,6 @@
+{
+  "name": "DevOps To Scale",
+  "description": "Interactive bilingual DevOps engineering academy with animated system architecture diagrams, a live CLI terminal lab, and production incident drills.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

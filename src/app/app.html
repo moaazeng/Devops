@@ -1,0 +1,185 @@
+<div class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+  <!-- Top Bar: Strict 3-Zone Contract -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+      <!-- Zone 1: Single-line brand wordmark -->
+      <button
+        type="button"
+        (click)="setView('curriculum')"
+        class="text-lg font-bold tracking-tight text-slate-900 hover:text-blue-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+      >
+        DevOps To Scale
+      </button>
+
+      <!-- Zone 2: 4 concise single-line navigation links -->
+      <nav
+        class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
+        [attr.aria-label]="store.language() === 'ar' ? 'التنقل الرئيسي' : 'Primary Navigation'"
+      >
+        <button
+          type="button"
+          (click)="setView('curriculum')"
+          class="py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          [class.border-blue-600]="store.activeView() === 'curriculum'"
+          [class.text-blue-700]="store.activeView() === 'curriculum'"
+          [class.border-transparent]="store.activeView() !== 'curriculum'"
+          [class.hover:text-slate-900]="store.activeView() !== 'curriculum'"
+        >
+          {{ store.language() === 'ar' ? 'المنهج التفاعلي' : 'Curriculum' }}
+        </button>
+
+        <button
+          type="button"
+          (click)="setView('incidents')"
+          class="py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          [class.border-blue-600]="store.activeView() === 'incidents'"
+          [class.text-blue-700]="store.activeView() === 'incidents'"
+          [class.border-transparent]="store.activeView() !== 'incidents'"
+          [class.hover:text-slate-900]="store.activeView() !== 'incidents'"
+        >
+          {{ store.language() === 'ar' ? 'محاكاة الأعطال' : 'Incident Drills' }}
+        </button>
+
+        <button
+          type="button"
+          (click)="setView('interview')"
+          class="py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          [class.border-blue-600]="store.activeView() === 'interview'"
+          [class.text-blue-700]="store.activeView() === 'interview'"
+          [class.border-transparent]="store.activeView() !== 'interview'"
+          [class.hover:text-slate-900]="store.activeView() !== 'interview'"
+        >
+          {{ store.language() === 'ar' ? 'أسئلة المقابلات' : 'Interview Prep' }}
+        </button>
+
+        <button
+          type="button"
+          (click)="setView('cheatsheet')"
+          class="py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          [class.border-blue-600]="store.activeView() === 'cheatsheet'"
+          [class.text-blue-700]="store.activeView() === 'cheatsheet'"
+          [class.border-transparent]="store.activeView() !== 'cheatsheet'"
+          [class.hover:text-slate-900]="store.activeView() !== 'cheatsheet'"
+        >
+          {{ store.language() === 'ar' ? 'مرجع الأوامر' : 'Cheatsheet' }}
+        </button>
+      </nav>
+
+      <!-- Zone 3: 1 primary action -->
+      <div class="flex items-center shrink-0">
+        <button
+          type="button"
+          (click)="onPrimaryAction()"
+          class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-lg transition-all shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          <mat-icon class="!text-[16px] !w-4 !h-4">
+            {{ store.activeView() === 'incidents' ? 'menu_book' : 'bolt' }}
+          </mat-icon>
+          <span>
+            @if (store.activeView() === 'incidents') {
+              {{ store.language() === 'ar' ? 'العودة للمنهج' : 'Back to Course' }}
+            } @else {
+              {{ store.language() === 'ar' ? 'ابدأ محاكاة عطل' : 'Start Incident Drill' }}
+            }
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Strip (visible only below md) -->
+  <div class="md:hidden bg-white border-b border-slate-200 px-3 py-2 flex items-center gap-2 overflow-x-auto">
+    <button
+      type="button"
+      (click)="setView('curriculum')"
+      class="px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0"
+      [class.bg-sky-50]="store.activeView() === 'curriculum'"
+      [class.text-sky-800]="store.activeView() === 'curriculum'"
+      [class.text-slate-600]="store.activeView() !== 'curriculum'"
+    >
+      {{ store.language() === 'ar' ? 'المنهج' : 'Curriculum' }}
+    </button>
+    <button
+      type="button"
+      (click)="setView('incidents')"
+      class="px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0"
+      [class.bg-sky-50]="store.activeView() === 'incidents'"
+      [class.text-sky-800]="store.activeView() === 'incidents'"
+      [class.text-slate-600]="store.activeView() !== 'incidents'"
+    >
+      {{ store.language() === 'ar' ? 'الأعطال' : 'Incidents' }}
+    </button>
+    <button
+      type="button"
+      (click)="setView('interview')"
+      class="px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0"
+      [class.bg-sky-50]="store.activeView() === 'interview'"
+      [class.text-sky-800]="store.activeView() === 'interview'"
+      [class.text-slate-600]="store.activeView() !== 'interview'"
+    >
+      {{ store.language() === 'ar' ? 'المقابلات' : 'Interview' }}
+    </button>
+    <button
+      type="button"
+      (click)="setView('cheatsheet')"
+      class="px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0"
+      [class.bg-sky-50]="store.activeView() === 'cheatsheet'"
+      [class.text-sky-800]="store.activeView() === 'cheatsheet'"
+      [class.text-slate-600]="store.activeView() !== 'cheatsheet'"
+    >
+      {{ store.language() === 'ar' ? 'الأوامر' : 'Cheatsheet' }}
+    </button>
+  </div>
+
+  <!-- Active Workspace View -->
+  <div class="flex-1">
+    @switch (store.activeView()) {
+      @case ('curriculum') {
+        <app-lesson-workspace />
+      }
+      @case ('incidents') {
+        @defer (on idle) {
+          <app-incident-simulator />
+        } @placeholder {
+          <div class="p-8 text-center text-sm text-slate-500">
+            {{ store.language() === 'ar' ? 'جاري تحميل محاكي الأعطال...' : 'Loading Incident Simulator...' }}
+          </div>
+        }
+      }
+      @case ('interview') {
+        @defer (on idle) {
+          <app-interview-prep mode="interview" />
+        } @placeholder {
+          <div class="p-8 text-center text-sm text-slate-500">
+            {{ store.language() === 'ar' ? 'جاري تحميل أسئلة المقابلات...' : 'Loading Interview Prep...' }}
+          </div>
+        }
+      }
+      @case ('cheatsheet') {
+        @defer (on idle) {
+          <app-interview-prep mode="cheatsheet" />
+        } @placeholder {
+          <div class="p-8 text-center text-sm text-slate-500">
+            {{ store.language() === 'ar' ? 'جاري تحميل مرجع الأوامر...' : 'Loading Cheatsheet...' }}
+          </div>
+        }
+      }
+    }
+  </div>
+
+  <!-- Quiet Minimal Footer -->
+  <footer class="bg-white border-t border-slate-200 px-6 py-4 text-xs text-slate-500">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>
+        {{ store.language() === 'ar' ? 'DevOps To Scale — مسار عملي ونظري متكامل من الصفر إلى الإنتاج' : 'DevOps To Scale — Interactive Production Engineering Curriculum' }}
+      </span>
+      <button
+        type="button"
+        (click)="store.resetProgress()"
+        class="text-slate-500 hover:text-slate-900 underline underline-offset-4 cursor-pointer"
+      >
+        {{ store.language() === 'ar' ? 'إعادة ضبط التقدم المحفوظ' : 'Reset Saved Progress' }}
+      </button>
+    </div>
+  </footer>
+</div>
